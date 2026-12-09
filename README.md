@@ -4,7 +4,7 @@
 
 [🌐 Project page](https://yxy0807.github.io/StreamJIT/) · [📄 Read the paper (PDF)](assets/StreamJIT.pdf) · [📚 Citation](https://yxy0807.github.io/StreamJIT/#citation)
 
-Xuyi Yang\*, Xiaohan Wang\*, Wenhao Zhang, Chenlong Wang, Ziyu Xu, Hohin Kwan, Ji Zheng, Songlin Yang, and Anyi Rao. \*Equal contribution.
+Xuyi Yang\*, Xiaohan Wang\*, Wenhao Zhang, Chenlong Wang, Ziyu Xu, Hohin Kwan, Zheng Ji, Songlin Yang, and Anyi Rao. \*Equal contribution.
 
 StreamJIT prepares candidate answers while observing a video. A temporal notification module decides when to deliver an answer, allowing a monitoring request to distinguish a new event from one that is still in progress.
 

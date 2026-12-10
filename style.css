@@ -85,7 +85,15 @@ sup { font-size: 9px; line-height: 0; color: var(--indigo); }
 h2 { font: normal clamp(33px,4.4vw,62px)/1.03 var(--serif); letter-spacing: -.055em; margin: 0 0 17px; }
 .section-head > p:last-child, .bench p:not(.kicker) { font-size: 17px; color: var(--muted); margin: 0; }
 figure { margin: 24px 0 0; }
-figure img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: clamp(8px,2vw,27px); }
+figure img { display: block; width: 100%; height: auto; }
+.diagram-zoom { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: clamp(8px,2vw,27px); }
+.diagram-lens, .scrub-hint { display: none; }
+@media (any-hover: hover) and (any-pointer: fine) {
+  .stage { cursor: ew-resize; }
+  .scrub-hint { display: block; position: absolute; left: 9px; bottom: 9px; padding: 4px 8px; border-radius: 3px; font: 11px/1.45 var(--mono); color: white; background: #191a2bd9; pointer-events: none; }
+  .diagram-lens { display: block; visibility: hidden; position: absolute; top: 0; left: 0; width: 142px; height: 142px; border-radius: 50%; pointer-events: none; background: white no-repeat; box-shadow: 0 0 0 2px #4f598a, 0 0 0 5px #ffffffcf, 0 8px 24px #1e203344; }
+  .diagram-zoom.is-inspecting .diagram-lens { visibility: visible; }
+}
 figcaption, .note { color: var(--muted); font-size: 13px; }
 figcaption { margin: 9px 2px 0; }
 .band { background: linear-gradient(110deg,#e7e6f3,#f8f0ee); border-block: 1px solid var(--line); padding-block: 50px; }
@@ -131,7 +139,7 @@ footer span { font: 600 19px var(--serif); }
   header nav { min-height: 53px; gap: 14px; }
   .navlinks { gap: 13px; font-size: 12px; }
   .repo { padding-left: 12px; }
-  .hero { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; grid-template-areas: "intro" "demo" "byline"; gap: 25px; padding-block: 28px; }
+  .hero { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; grid-template-areas: "intro" "byline" "demo"; gap: 25px; padding-block: 28px; }
   .hero h1 { font-size: clamp(76px,16vw,106px); margin: 13px 0; }
   .subtitle { margin: 12px 0 0; max-width: 18em; }
   .resources { margin-top: 18px; }
@@ -188,11 +196,10 @@ figure [data-enlarge] { display: block; cursor: zoom-in; }
 #figure-view button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 5px 10px; font-size: 13px; }
 #figure-view img { display: block; max-width: 100%; width: auto; max-height: 72vh; object-fit: contain; margin: auto; }
 #figure-caption { margin: 9px 0 0; font-size: 13px; }
-.school-strip { background: #fff; border-bottom: 1px solid var(--line); }
-.institutions { list-style: none; padding: 4px 0; margin: 0; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 44px); }
-.institutions a { display: grid; place-items: center; width: 44px; height: 42px; border-radius: 6px; }
-.institutions a:hover { background: var(--lavender); }
-.institutions img { display: block; width: 30px; height: 30px; object-fit: contain; }
+.institutions { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 16px; margin: 10px 0 0; padding: 0; }
+.institutions a { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; text-decoration: none; font-size: 12px; color: var(--muted); }
+.institutions a:hover { text-decoration: underline; }
+.institutions img { width: 18px; height: 18px; object-fit: contain; }
 @media(max-width: 360px) {
   header nav { gap: 8px; }
   .brand { font-size: 18px; gap: 5px; }

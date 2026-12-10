@@ -12,6 +12,9 @@ const play = document.getElementById('play');
 const playLabel = document.getElementById('play-label');
 let current = 1;
 let timer = null;
+let sequenceStarted = false;
+let demoVisible = false;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function selectFrame(index) {
   current = index;
@@ -32,29 +35,87 @@ function stopPlayback() {
   play.querySelector('.play-icon').textContent = '▶';
 }
 
-frames.forEach((frame, index) => frame.addEventListener('click', () => {
-  selectFrame(index);
-  stopPlayback();
-}));
-
-play.hidden = false;
-play.addEventListener('click', () => {
-  if (timer !== null) {
-    stopPlayback();
-    return;
-  }
-  if (current === frames.length - 1 || !play.dataset.started) selectFrame(0);
-  play.dataset.started = 'true';
+function startPlayback() {
+  if (!sequenceStarted || current === frames.length - 1) selectFrame(0);
+  sequenceStarted = true;
   playLabel.textContent = 'Pause';
   play.querySelector('.play-icon').textContent = 'Ⅱ';
   timer = setInterval(() => {
     selectFrame(current + 1);
     if (current === frames.length - 1) stopPlayback();
   }, 1850);
+}
+
+frames.forEach((frame, index) => frame.addEventListener('click', () => {
+  sequenceStarted = true;
+  selectFrame(index);
+  stopPlayback();
+}));
+
+play.hidden = false;
+play.addEventListener('click', () => {
+  if (timer === null) startPlayback();
+  else stopPlayback();
 });
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden && timer !== null) stopPlayback();
+
+function syncAutoplay() {
+  if (document.hidden || !demoVisible) {
+    if (timer !== null) stopPlayback();
+  } else if (!sequenceStarted && !reducedMotion.matches && !document.querySelector('dialog[open]')) {
+    startPlayback();
+  }
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    demoVisible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+    syncAutoplay();
+  }, { threshold: [0, 0.35] });
+  observer.observe(document.querySelector('.demo'));
+  document.addEventListener('visibilitychange', syncAutoplay);
+} else {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopPlayback();
+  });
+}
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) stopPlayback();
+  else syncAutoplay();
 });
+
+const stage = document.querySelector('.stage');
+stage.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse') return;
+  const bounds = stage.getBoundingClientRect();
+  const index = Math.min(frames.length - 1, Math.max(0, Math.floor((event.clientX - bounds.left) / bounds.width * frames.length)));
+  if (index === current && timer === null) return;
+  sequenceStarted = true;
+  selectFrame(index);
+  stopPlayback();
+});
+
+const diagram = document.querySelector('.diagram-zoom');
+const diagramImage = diagram.querySelector('img');
+const lens = diagram.querySelector('.diagram-lens');
+lens.style.backgroundImage = 'url("' + diagramImage.src + '")';
+diagram.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || !lens.offsetWidth) return;
+  const image = diagramImage.getBoundingClientRect();
+  const x = event.clientX - image.left;
+  const y = event.clientY - image.top;
+  if (x < 0 || y < 0 || x > image.width || y > image.height) {
+    diagram.classList.remove('is-inspecting');
+    return;
+  }
+  const radius = lens.offsetWidth / 2;
+  const zoom = 2.5;
+  const left = Math.min(diagram.clientWidth - 2 * radius, Math.max(0, diagramImage.offsetLeft + x - radius));
+  const top = Math.min(diagram.clientHeight - 2 * radius, Math.max(0, diagramImage.offsetTop + y - radius));
+  lens.style.transform = 'translate(' + left + 'px,' + top + 'px)';
+  lens.style.backgroundSize = image.width * zoom + 'px ' + image.height * zoom + 'px';
+  lens.style.backgroundPosition = (radius - x * zoom) + 'px ' + (radius - y * zoom) + 'px';
+  diagram.classList.add('is-inspecting');
+});
+diagram.addEventListener('pointerleave', () => diagram.classList.remove('is-inspecting'));
 
 const copy = document.getElementById('copy');
 let resetCopy;
@@ -150,6 +211,7 @@ document.querySelectorAll('[data-enlarge]').forEach(link => link.addEventListene
   image.src = link.href;
   image.alt = link.querySelector('img')?.alt || link.dataset.description;
   document.getElementById('figure-caption').textContent = link.closest('figure')?.querySelector('figcaption')?.textContent || link.dataset.description;
+  if (timer !== null) stopPlayback();
   figureView.showModal();
 }));
 figureView.addEventListener('click', event => {

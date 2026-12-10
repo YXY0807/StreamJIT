@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/streamjit-mark.png">
 <title>StreamJIT · Timely Proactive Video Interaction</title>
 <meta name="description" content="StreamJIT prepares answers while watching a video and learns when to deliver them. Explore the paper, the JIT-Respond benchmark, and the results.">
-<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=benchmark3"><script src="page.js?v=benchmark3" defer></script>
+<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=scene-atlas"><script src="page.js?v=scene-atlas" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -18,7 +18,7 @@
   <div class="intro">
     <h1 id="title">Stream<span>JIT</span></h1>
     <p class="subtitle">Duplex inference for Timely Proactive Video Interaction</p>
-    <div class="resources"><a class="paper" href="https://arxiv.org/abs/2612.15490"><span class="emoji" aria-hidden="true">📄</span> Paper <span aria-hidden="true">↗</span></a><span class="pending"><span class="emoji" aria-hidden="true">💻</span> Code <small>Coming soon</small></span><span class="pending"><span class="emoji" aria-hidden="true">🗂️</span> Dataset <small>Coming soon</small></span></div>
+    <div class="resources"><a class="paper" href="https://arxiv.org/abs/2612.15490"><span class="emoji" aria-hidden="true">📄</span> Paper <span aria-hidden="true">↗</span></a><a class="code-link" href="https://github.com/YXY0807/StreamJIT"><span class="emoji" aria-hidden="true">💻</span> Code <span aria-hidden="true">↗</span></a><span class="pending"><span class="emoji" aria-hidden="true">🗂️</span> Dataset <small>Coming soon</small></span></div>
   </div>
   <div class="byline"><p class="authors"><span>Xuyi Yang<sup>1,*</sup></span> <span>Xiaohan Wang<sup>2,*</sup></span> <span>Wenhao Zhang<sup>3</sup></span> <span>Chenlong Wang<sup>4</sup></span> <span>Ziyu Xu<sup>5</sup></span> <span>Hohin Kwan<sup>1</sup></span> <span>Zheng Ji<sup>2</sup></span> <span>Songlin Yang<sup>1</sup></span> <span>Anyi Rao<sup>1,†</sup></span></p>
 
@@ -60,8 +60,8 @@
 <section class="band" id="benchmark"><div class="wrap bench"><div><p class="kicker">Benchmark</p><h2>JIT-Respond</h2><p>The same video can call for different behavior. A request can ask for the first occurrence, every occurrence, or silence if the target never appears.</p><dl class="stats"><div><dt>507</dt><dd>videos</dd></div><div><dt>774</dt><dd>requests</dd></div><div><dt>1,187</dt><dd>confirmed events</dd></div></dl>
 <div class="composition">
   <div class="composition-head"><h3>Dataset composition</h3>
-  <select id="composition-select" aria-label="Dataset breakdown"><option value="events">Event count</option><option value="delivery">Delivery mode</option><option value="scenes">Scene group</option></select></div>
-  <div id="composition-chart" aria-live="polite"></div>
+  <select id="composition-select" aria-label="Dataset breakdown"><option value="scenes">Video scenes</option><option value="events">Event count</option><option value="delivery">Delivery mode</option></select></div>
+  <div id="composition-chart"></div>
   <noscript>Of 774 requests, 173 have no target event, 369 have one, and 232 have two or more.</noscript>
 </div></div><div class="request-lab">
   <div class="lab-head"><span>Figure 3 · Expected alerts</span><a href="assets/request-modes.webp" data-enlarge data-description="Figure 3 · Expected alerts for first-event, repeated-event, and no-event requests.">Full figure ↗</a></div>

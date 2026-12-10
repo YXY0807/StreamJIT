@@ -112,34 +112,143 @@ copy.addEventListener('click', async () => {
   resetCopy = setTimeout(() => { copy.textContent = 'Copy BibTeX'; }, 2500);
 });
 
-const breakdowns = {
-  events: { unit: 'requests', parts: [['No event', 173], ['One event', 369], ['Two or more', 232]] },
-  delivery: { unit: 'requests', parts: [['First occurrence', 499], ['Every occurrence', 275]] },
-  scenes: { unit: 'videos across 11 scene categories', parts: [['Sports', 252], ['Home & craft', 130], ['Leisure & media', 125]] }
+const sceneGroups = [
+  { name: 'Sports', color: '#515d90', shades: ['#535f97', '#6876a8', '#8995bb', '#a8b4d2'],
+    parts: [['Ball, combat & target', 91], ['Athletics & gymnastics', 76], ['Water, snow & ice', 55], ['Fitness & riding', 30]] },
+  { name: 'Home & craft', color: '#ab654e', shades: ['#b97559', '#d89a7b', '#e7b89e'],
+    parts: [['Housework, repair & crafts', 72], ['Cooking & eating', 37], ['Self-care', 21]] },
+  { name: 'Leisure & media', color: '#397873', shades: ['#488681', '#64a099', '#87b5ab', '#a6c9bc'],
+    parts: [['Games & leisure', 46], ['Dance & music', 34], ['Animals & pets', 27], ['Media', 18]] }
+];
+const requestBreakdowns = {
+  events: [['No event', 173], ['One event', 369], ['Two or more', 232]],
+  delivery: [['First occurrence', 499], ['Every occurrence', 275]]
 };
+const chartHost = document.getElementById('composition-chart');
 const breakdownSelect = document.getElementById('composition-select');
-function renderComposition() {
-  const { unit, parts } = breakdowns[breakdownSelect.value];
-  const total = parts.reduce((sum, [, count]) => sum + count, 0);
-  const caption = document.createElement('small');
-  caption.textContent = total + ' ' + unit + ' · train and test combined';
-  const bar = document.createElement('div');
-  bar.className = 'composition-bar';
-  bar.setAttribute('aria-hidden', 'true');
-  const list = document.createElement('ul');
-  for (const [name, count] of parts) {
-    const segment = document.createElement('i');
-    segment.style.flexGrow = count;
-    bar.append(segment);
-    const row = document.createElement('li');
+const countParts = parts => parts.reduce((sum, [, count]) => sum + count, 0);
+
+function svgNode(tag, attrs) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+}
+
+function ringSlice(start, end, inner, outer) {
+  const point = (angle, radius) => [120 + Math.sin(angle) * radius, 120 - Math.cos(angle) * radius].join(' ');
+  const large = end - start > Math.PI ? 1 : 0;
+  return 'M ' + point(start, outer) + ' A ' + outer + ' ' + outer + ' 0 ' + large + ' 1 ' + point(end, outer) +
+    ' L ' + point(end, inner) + ' A ' + inner + ' ' + inner + ' 0 ' + large + ' 0 ' + point(start, inner) + ' Z';
+}
+
+function renderScenes() {
+  const total = sceneGroups.reduce((sum, group) => sum + countParts(group.parts), 0);
+  const plot = document.createElement('div');
+  plot.className = 'scene-plot';
+  const wheel = svgNode('svg', { viewBox: '0 0 240 240', 'aria-hidden': 'true' });
+  const value = svgNode('text', { x: 120, y: 123, class: 'wheel-value' });
+  const unit = svgNode('text', { x: 120, y: 140, class: 'wheel-unit' });
+  unit.textContent = 'VIDEOS';
+  const legend = document.createElement('div');
+  legend.className = 'scene-legend';
+  const heading = document.createElement('p');
+  heading.textContent = '11 categories · 3 scene groups';
+  legend.append(heading);
+  const readout = document.createElement('p');
+  readout.className = 'scene-readout';
+  let selected = null;
+  const groups = [];
+  function showSelection() {
+    value.textContent = selected ? selected.count : total;
+    readout.textContent = selected ? selected.name + ' · ' + (selected.count / total * 100).toFixed(1) + '% of videos'
+      : 'Select a group to explore its categories.';
+    for (const group of groups) {
+      group.layer.classList.toggle('muted-group', Boolean(selected && selected !== group));
+      group.button.setAttribute('aria-expanded', String(selected === group));
+      group.list.hidden = selected !== group;
+    }
+  }
+  let offset = 0;
+  sceneGroups.forEach(({ name, color, shades, parts }, i) => {
+    const count = countParts(parts);
+    const layer = svgNode('g', {});
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.style.setProperty('--group-color', color);
     const label = document.createElement('span');
     label.textContent = name;
-    const value = document.createElement('strong');
-    value.textContent = count + ' · ' + (count * 100 / total).toFixed(1) + '%';
-    row.append(label, value);
+    const n = document.createElement('b');
+    n.textContent = count;
+    button.append(label, n);
+    const list = document.createElement('ul');
+    list.id = 'scene-parts-' + i;
+    button.setAttribute('aria-controls', list.id);
+    const group = { name, count, layer, button, list };
+    groups.push(group);
+    function selectGroup() {
+      selected = selected === group ? null : group;
+      showSelection();
+    }
+    button.addEventListener('click', selectGroup);
+    layer.addEventListener('click', selectGroup);
+    layer.addEventListener('pointerleave', showSelection);
+    function slice(label, size, start, inner, outer, fill) {
+      const scale = Math.PI * 2 / total;
+      const path = svgNode('path', { d: ringSlice(start * scale, (start + size) * scale, inner, outer), fill });
+      path.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse') return;
+        value.textContent = size;
+        readout.textContent = label + ' · ' + (size / total * 100).toFixed(1) + '% of videos';
+      });
+      layer.append(path);
+    }
+    slice(name, count, offset, 56, 83, color);
+    parts.forEach(([label, size], j) => {
+      slice(label, size, offset, 85, 113, shades[j]);
+      const row = document.createElement('li');
+      const countLabel = document.createElement('b');
+      countLabel.textContent = size;
+      row.append(label, countLabel);
+      list.append(row);
+      offset += size;
+    });
+    wheel.append(layer);
+    legend.append(button, list);
+  });
+  wheel.append(value, unit);
+  plot.append(wheel, legend);
+  chartHost.replaceChildren(plot, readout);
+  showSelection();
+}
+
+function renderRequests(parts) {
+  const palette = ['#515d90', '#be8063', '#47867f'];
+  const total = countParts(parts);
+  const grid = svgNode('svg', { viewBox: '0 0 258 108', class: 'request-dots', 'aria-hidden': 'true' });
+  const list = document.createElement('ul');
+  list.className = 'request-legend';
+  let index = 0;
+  parts.forEach(([label, count], i) => {
+    const group = svgNode('g', { fill: palette[i] });
+    for (let j = 0; j < count; j++, index++) {
+      group.append(svgNode('circle', { cx: (index % 43) * 6 + 3, cy: Math.floor(index / 43) * 6 + 3, r: 2.2 }));
+    }
+    grid.append(group);
+    const row = document.createElement('li');
+    row.style.setProperty('--group-color', palette[i]);
+    const number = document.createElement('strong');
+    number.textContent = count + ' · ' + (count / total * 100).toFixed(1) + '%';
+    row.append(label, number);
     list.append(row);
-  }
-  document.getElementById('composition-chart').replaceChildren(caption, bar, list);
+  });
+  const note = document.createElement('p');
+  note.className = 'scene-readout';
+  note.textContent = 'One dot per request · ' + total + ' requests across train and test';
+  chartHost.replaceChildren(grid, list, note);
+}
+function renderComposition() {
+  if (breakdownSelect.value === 'scenes') renderScenes();
+  else renderRequests(requestBreakdowns[breakdownSelect.value]);
 }
 breakdownSelect.addEventListener('change', renderComposition);
 renderComposition();

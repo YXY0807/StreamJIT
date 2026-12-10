@@ -4,8 +4,6 @@
 
 [🌐 Project page](https://yxy0807.github.io/StreamJIT/) · [📄 Paper](https://arxiv.org/abs/2612.15490) · [📚 Citation](https://yxy0807.github.io/StreamJIT/#citation)
 
-Xuyi Yang\*, Xiaohan Wang\*, Wenhao Zhang, Chenlong Wang, Ziyu Xu, Hohin Kwan, Zheng Ji, Songlin Yang, and Anyi Rao. \*Equal contribution.
-
 StreamJIT prepares candidate answers while observing a video. A temporal notification module decides when to deliver an answer, allowing a monitoring request to distinguish a new event from one that is still in progress.
 
 ![A monitoring request to alert once per dip, illustrated with a sandwich being dipped into egg](assets/notification-example.webp)

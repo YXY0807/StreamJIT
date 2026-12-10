@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/streamjit-mark.png">
 <title>StreamJIT · Timely Proactive Video Interaction</title>
 <meta name="description" content="StreamJIT prepares answers while watching a video and learns when to deliver them. Explore the paper, the JIT-Respond benchmark, and the results.">
-<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=scene-atlas"><script src="page.js?v=scene-atlas" defer></script>
+<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=screen-bot"><script src="page.js?v=screen-bot" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -16,7 +16,7 @@
 <div class="masthead">
 <section class="hero wrap" aria-labelledby="title">
   <div class="intro">
-    <h1 id="title">Stream<span>JIT</span></h1>
+    <h1 id="title" aria-label="StreamJIT">Stream<button id="jit-title" type="button" disabled aria-label="Pause decorative motion" title="Pause decorative motion"><span class="type-stack"><span class="type-word">Just</span><i>J</i></span><span class="type-stack"><span class="type-word">In</span><i>I</i></span><span class="type-stack"><span class="type-word">Time</span><i>T</i></span></button></h1>
     <p class="subtitle">Duplex inference for Timely Proactive Video Interaction</p>
     <div class="resources"><a class="paper" href="https://arxiv.org/abs/2612.15490"><span class="emoji" aria-hidden="true">📄</span> Paper <span aria-hidden="true">↗</span></a><a class="code-link" href="https://github.com/YXY0807/StreamJIT"><span class="emoji" aria-hidden="true">💻</span> Code <span aria-hidden="true">↗</span></a><span class="pending"><span class="emoji" aria-hidden="true">🗂️</span> Dataset <small>Coming soon</small></span></div>
   </div>
@@ -35,6 +35,24 @@
     <div class="screen">
       <div class="screen-head"><p class="screen-label"><span class="lamp"></span> Monitoring request</p><a href="assets/notification-example.webp" data-enlarge data-description="Figure 1 · StreamJIT, serial, and asynchronous execution on the egg-dipping request.">Fig. 1 ↗</a></div>
       <h2 id="prompt">“Alert me once each time a piece of sandwich is dipped into the egg.”</h2>
+      <div class="assistant-rail">
+        <div class="patrol-track" aria-hidden="true"><div class="patrol-walker is-alert">
+          <svg viewBox="0 0 36 34" width="36" height="34" fill="none">
+            <g class="bot-face">
+              <path d="M16 8 14 4" stroke="#d8d5ec" stroke-width="2.5" stroke-linecap="round"/>
+              <circle class="bot-light" cx="13" cy="3" r="2.5"/>
+              <rect x="5" y="8" width="25" height="16" rx="6" fill="#cbd0eb"/>
+              <rect x="9" y="11" width="18" height="10" rx="4" fill="#252a44"/>
+              <g class="bot-eyes" fill="#f5c3a8"><rect x="14" y="13" width="2.7" height="4" rx="1.3"/><rect x="21" y="13" width="2.7" height="4" rx="1.3"/></g>
+              <rect x="3" y="13" width="3" height="6" rx="1.5" fill="#9da7ce"/>
+            </g>
+            <path d="M12 25h12l-2 4h-8z" fill="#a8b4da"/>
+            <path class="bot-foot foot-left" d="M14 29v2h-3" stroke="#f3c0a7" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="bot-foot foot-right" d="M21 29v2h3" stroke="#f3c0a7" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div></div>
+        <button id="motion-control" type="button" hidden aria-label="Pause decorative motion" title="Pause decorative motion"><span aria-hidden="true">Ⅱ</span></button>
+      </div>
       <div class="stage">
         <img id="active-shot" src="assets/dip-2.webp" width="816" height="558" alt="A hand dips a piece of sandwich into egg">
         <span class="scrub-hint" aria-hidden="true">↔ Move to scrub</span>

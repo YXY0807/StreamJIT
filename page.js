@@ -16,6 +16,32 @@ let sequenceStarted = false;
 let demoVisible = false;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+const titleButton = document.getElementById('jit-title');
+const motionControl = document.getElementById('motion-control');
+const walker = document.querySelector('.patrol-walker');
+let pausedByReader = false;
+function syncMotion() {
+  const paused = reducedMotion.matches || pausedByReader;
+  document.documentElement.classList.toggle('motion-paused', paused || document.hidden);
+  titleButton.disabled = reducedMotion.matches;
+  motionControl.hidden = reducedMotion.matches;
+  const label = paused ? 'Resume decorative motion' : 'Pause decorative motion';
+  for (const control of [titleButton, motionControl]) {
+    control.setAttribute('aria-label', label);
+    control.title = label;
+  }
+  motionControl.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
+}
+function toggleMotion() {
+  pausedByReader = !pausedByReader;
+  syncMotion();
+}
+titleButton.addEventListener('click', toggleMotion);
+motionControl.addEventListener('click', toggleMotion);
+reducedMotion.addEventListener('change', syncMotion);
+document.addEventListener('visibilitychange', syncMotion);
+syncMotion();
+
 function selectFrame(index) {
   current = index;
   const image = frames[index].querySelector('img');
@@ -23,7 +49,9 @@ function selectFrame(index) {
   shot.src = image.src;
   shot.alt = image.alt;
   decisionLabel.textContent = moments[index][0];
-  decisionLabel.classList.toggle('quiet', index !== 1 && index !== 4);
+  const alert = index === 1 || index === 4;
+  decisionLabel.classList.toggle('quiet', !alert);
+  walker.classList.toggle('is-alert', alert);
   document.getElementById('shot-number').textContent = String(index + 1).padStart(2, '0') + ' / 05';
   document.getElementById('explanation').textContent = moments[index][1];
 }

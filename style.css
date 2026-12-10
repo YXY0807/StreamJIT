@@ -273,8 +273,8 @@ figure [data-enlarge] { display: block; cursor: zoom-in; }
 .alert-dot::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #9b5434; }
 
 .assistant-rail { display: flex; align-items: flex-end; gap: 8px; margin: -5px 0 5px; }
-.patrol-track { position: relative; flex: 1; height: 74px; border-bottom: 1px solid #6a74976b; }
-.patrol-walker { --bot-size: 128px; position: absolute; width: var(--bot-size); height: 70px; left: 0; bottom: 0; color: #8b9bbd; }
+.patrol-track { position: relative; flex: 1; height: 60px; border-bottom: 1px solid #6a74976b; }
+.patrol-walker { --bot-size: 77px; position: absolute; width: var(--bot-size); height: 58px; left: 0; bottom: 0; color: #8b9bbd; }
 .patrol-walker svg { display: block; overflow: visible; }
 .bot-light { fill: #aebbd9; }
 .is-alert .bot-light { fill: #ffe0a7; stroke: #ffb970; stroke-width: 1.5; filter: drop-shadow(0 0 3px #ffad67); }
@@ -286,9 +286,8 @@ figure [data-enlarge] { display: block; cursor: zoom-in; }
   40%, 59% { left: calc(100% - var(--bot-size)); }
 }
 /* Keep the sign facing the reader as the assistant travels in either direction. */
-.sign-arm { transform-origin: 35px 56px; color: #55262e; }
+.sign-arm { transform-origin: 33px 59px; color: #55262e; }
 .sign-panel { fill: #ffc1af; }
-.sign-arm text { fill: currentColor; font: 800 13px var(--mono); letter-spacing: .035em; }
 .sign-alert, .is-alert .sign-hold { display: none; }
 .is-alert .sign-alert { display: inline; }
 .is-alert .sign-arm { color: #193e34; }

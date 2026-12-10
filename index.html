@@ -7,16 +7,16 @@
 <link rel="apple-touch-icon" href="assets/streamjit-mark.png">
 <title>StreamJIT · Timely Proactive Video Interaction</title>
 <meta name="description" content="StreamJIT prepares answers while watching a video and learns when to deliver them. Explore the paper, the JIT-Respond benchmark, and the results.">
-<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=filmstrip"><script src="page.js?v=filmstrip" defer></script>
+<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=masthead2"><script src="page.js?v=masthead2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="school-strip"><div class="wrap"><ul class="institutions" aria-label="Author affiliations">
-  <li><a href="https://hkust.edu.hk/" title="HKUST MMLab" aria-label="1. HKUST MMLab"><img width="26" height="26" src="assets/hkust-mark.png" alt=""><span><sup>1</sup> <span class="school-name">HKUST MMLab</span><span class="school-short">HKUST</span></span></a></li>
-  <li><a href="https://www.whu.edu.cn/" title="Wuhan University" aria-label="2. Wuhan University"><img width="26" height="26" src="assets/whu-mark.png" alt=""><span><sup>2</sup> <span class="school-name">Wuhan University</span><span class="school-short">WHU</span></span></a></li>
-  <li><a href="https://english.pku.edu.cn/" title="Peking University" aria-label="3. Peking University"><img width="26" height="26" src="assets/pku-mark.png" alt=""><span><sup>3</sup> <span class="school-name">Peking University</span><span class="school-short">PKU</span></span></a></li>
-  <li><a href="https://www.jhu.edu/" title="Johns Hopkins University" aria-label="4. Johns Hopkins University"><img width="26" height="26" src="assets/jhu-mark.png" alt=""><span><sup>4</sup> <span class="school-name">Johns Hopkins University</span><span class="school-short">JHU</span></span></a></li>
-  <li><a href="https://www.cmu.edu/" title="Carnegie Mellon University" aria-label="5. Carnegie Mellon University"><img width="26" height="26" src="assets/cmu-mark.png" alt=""><span><sup>5</sup> <span class="school-name">Carnegie Mellon University</span><span class="school-short">CMU</span></span></a></li>
+  <li><a href="https://hkust.edu.hk/" title="HKUST MMLab" aria-label="1. HKUST MMLab"><img width="26" height="26" src="assets/hkust-mark.png" alt=""></a></li>
+  <li><a href="https://www.whu.edu.cn/" title="Wuhan University" aria-label="2. Wuhan University"><img width="26" height="26" src="assets/whu-mark.png" alt=""></a></li>
+  <li><a href="https://english.pku.edu.cn/" title="Peking University" aria-label="3. Peking University"><img width="26" height="26" src="assets/pku-mark.png" alt=""></a></li>
+  <li><a href="https://www.jhu.edu/" title="Johns Hopkins University" aria-label="4. Johns Hopkins University"><img width="26" height="26" src="assets/jhu-mark.png" alt=""></a></li>
+  <li><a href="https://www.cmu.edu/" title="Carnegie Mellon University" aria-label="5. Carnegie Mellon University"><img width="26" height="26" src="assets/cmu-mark.png" alt=""></a></li>
 </ul></div></div><nav class="wrap"><a class="brand" href="#main"><img class="brand-mark" src="assets/streamjit-mark.svg" width="28" height="28" alt="">StreamJIT</a><div class="navlinks"><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Cite</a></div><a class="repo" href="https://github.com/YXY0807/StreamJIT">GitHub ↗</a></nav></header>
 <main id="main">
 <div class="masthead">
@@ -53,11 +53,6 @@
     </div>
   </section>
 </section></div>
-<nav class="highlights wrap" aria-label="Selected paper results">
-  <a href="#results"><strong>38.96<span>%</span></strong><span>Request fulfillment <small>JIT-Respond · 77 requests</small></span></a>
-  <a href="#results"><strong>0.92<span> s</span></strong><span>Mean delivery latency <small>Advance mode · single H100</small></span></a>
-  <a href="#benchmark"><strong>774</strong><span>Monitoring requests <small>JIT-Respond · 507 videos</small></span></a>
-</nav>
 <section class="section wrap" id="method"><div class="section-head"><p class="kicker">Method</p><h2>Prepare the answer while watching.</h2><p>StreamJIT shares visual features between two parallel streams. One tracks the event as it unfolds. The other prepares a candidate answer before the system decides whether to speak.</p></div>
 <figure><a href="assets/architecture.webp" data-enlarge title="Enlarge architecture diagram"><img loading="lazy" src="assets/architecture.webp" width="1700" height="852" alt="StreamJIT architecture showing parallel perception and reasoning, the delivery controller, temporal notification module, and sequence training."></a><figcaption>Figure 2 · A temporal notification head and a delivery controller determine when a prepared answer reaches the user.</figcaption></figure></section>
 <section class="band" id="benchmark"><div class="wrap bench"><div><p class="kicker">Benchmark</p><h2>JIT-Respond</h2><p>The same video can call for different behavior. A request can ask for the first occurrence, every occurrence, or silence if the target never appears.</p><dl class="stats"><div><dt>507</dt><dd>videos</dd></div><div><dt>774</dt><dd>requests</dd></div><div><dt>11</dt><dd>scene categories</dd></div></dl></div><div class="request-lab">

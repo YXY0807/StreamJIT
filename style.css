@@ -79,13 +79,6 @@ sup { font-size: 9px; line-height: 0; color: var(--indigo); }
 #play:hover { background: #fff; }
 .play-icon { display: inline-block; margin-right: 6px; }
 .transport p { margin: 0; font-size: 12px; line-height: 1.35; color: #dedfed; }
-.highlights { display: grid; grid-template-columns: repeat(3,1fr); padding: 26px 0; border-bottom: 1px solid var(--line); }
-.highlights a { display: flex; align-items: center; justify-content: center; gap: clamp(10px,1.6vw,25px); padding: 0 10px; }
-.highlights a + a { border-left: 1px solid var(--line); }
-.highlights strong { font: normal clamp(30px,3.1vw,51px)/1.1 var(--serif); color: var(--indigo); letter-spacing: -.065em; white-space: nowrap; }
-.highlights strong span { font-size: .58em; }
-.highlights a > span { font-size: 13px; font-weight: 600; }
-.highlights small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
 .section { padding-block: clamp(45px,6vw,84px); }
 .section-head { max-width: 790px; }
 .kicker { color: var(--indigo); margin: 0 0 12px; text-transform: uppercase; }
@@ -132,7 +125,6 @@ footer span { font: 600 19px var(--serif); }
   .wrap { width: calc(100% - 48px); }
   .hero { column-gap: 22px; }
   .hero h1 { font-size: clamp(62px,8.5vw,83px); }
-  .highlights a { flex-direction: column; gap: 5px; align-items: flex-start; padding-left: 18px; }
 }
 @media(max-width: 740px) {
   .wrap { width: min(600px,calc(100% - 36px)); }
@@ -147,10 +139,6 @@ footer span { font: 600 19px var(--serif); }
   .frames span { font-size: 10px; }
   .bench, .tables { grid-template-columns: minmax(0,1fr); gap: 25px; }
   .band { padding-block: 34px; }
-  .highlights { padding-block: 18px; }
-  .highlights a { padding: 4px 8px; }
-  .highlights small { font-size: 10px; }
-  .highlights a > span { font-size: 12px; }
 }
 @media(max-width: 470px) {
   .navlinks a:nth-child(2), .navlinks a:last-child { display: none; }
@@ -163,7 +151,6 @@ footer span { font: 600 19px var(--serif); }
   #play { min-width: 98px; font-size: 11px; }
   .authors { gap: 3px 10px; }
   .resources > * { padding: 7px 8px; font-size: 12px; }
-  .highlights strong { font-size: 29px; }
   .citation { padding: 18px; }
   table { font-size: 13px; }
   th, td { padding-inline: 5px; }
@@ -201,24 +188,11 @@ figure [data-enlarge] { display: block; cursor: zoom-in; }
 #figure-view button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 5px 10px; font-size: 13px; }
 #figure-view img { display: block; max-width: 100%; width: auto; max-height: 72vh; object-fit: contain; margin: auto; }
 #figure-caption { margin: 9px 0 0; font-size: 13px; }
-/* The affiliation numbers match the author line in the masthead. */
 .school-strip { background: #fff; border-bottom: 1px solid var(--line); }
-.institutions { list-style: none; padding: 7px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; }
-.institutions a { display: flex; align-items: center; gap: 8px; min-height: 34px; color: #373b50; text-decoration: none; font-size: 12px; line-height: 1.25; }
-.institutions a:hover .school-name, .institutions a:hover .school-short { text-decoration: underline; }
-.institutions img { width: 29px; height: 29px; object-fit: contain; }
-.institutions sup { font-size: 8px; }
-.school-short { display: none; }
-@media(max-width: 740px) {
-  .institutions { gap: 4px; padding-block: 4px; }
-  .institutions a { gap: 4px; min-height: 39px; font-size: 10px; }
-  .institutions img { width: 23px; height: 23px; }
-  .school-name { display: none; }
-  .school-short { display: inline; }
-}
-@media(max-width: 420px) {
-  .institutions a { flex-direction: column; justify-content: center; gap: 2px; min-width: 37px; padding-block: 3px; }
-}
+.institutions { list-style: none; padding: 4px 0; margin: 0; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 44px); }
+.institutions a { display: grid; place-items: center; width: 44px; height: 42px; border-radius: 6px; }
+.institutions a:hover { background: var(--lavender); }
+.institutions img { display: block; width: 30px; height: 30px; object-fit: contain; }
 @media(max-width: 360px) {
   header nav { gap: 8px; }
   .brand { font-size: 18px; gap: 5px; }
@@ -226,6 +200,4 @@ figure [data-enlarge] { display: block; cursor: zoom-in; }
   .navlinks { gap: 8px; }
   .repo { padding-left: 7px; font-size: 12px; }
   .hero h1 { font-size: 64px; }
-  .highlights { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .highlights a { padding-inline: 5px; }
 }

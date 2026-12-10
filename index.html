@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/streamjit-mark.png">
 <title>StreamJIT · Timely Proactive Video Interaction</title>
 <meta name="description" content="StreamJIT prepares answers while watching a video and learns when to deliver them. Explore the paper, the JIT-Respond benchmark, and the results.">
-<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=masthead2"><script src="page.js?v=wait" defer></script>
+<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=masthead2"><script src="page.js?v=timing" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -73,17 +73,16 @@
 <article><h3>Time to deliver</h3><p>Execution modes · one NVIDIA H100 · Table 4</p><div class="switches metric-switch" role="group" aria-label="Execution metric">
   <button type="button" data-metric="wait" aria-pressed="true">Post-decision wait</button>
   <button type="button" data-metric="latency" aria-pressed="false">Latency</button>
-  <button type="button" data-metric="rfr" aria-pressed="false">RT-RFR</button>
 </div>
 <div id="metric-chart" aria-live="polite"></div>
 <details class="mode-table"><summary>View measured values</summary>
 <table><caption class="sr">Single-H100 execution modes from Table 4</caption>
-<thead><tr><th scope="col">Mode</th><th scope="col">Latency ↓</th><th scope="col">Wait ↓</th><th scope="col">RT-RFR ↑</th></tr></thead>
+<thead><tr><th scope="col">Mode</th><th scope="col">Latency ↓</th><th scope="col">Wait ↓</th></tr></thead>
 <tbody>
-<tr><th scope="row">Serial</th><td>1.98 s</td><td>1.23 s</td><td>38.96%</td></tr>
-<tr><th scope="row">Triggered async.</th><td>1.36 s</td><td>0.89 s</td><td>36.36%</td></tr>
-<tr class="ours"><th scope="row">Advance (full)</th><td>0.92 s</td><td>0.37 s</td><td>38.96%</td></tr>
-</tbody></table></details><p class="note">Latency measures mean time from event onset to complete delivery. Wait measures median time after the delivery decision. RT-RFR scores requests using actual delivery times.</p></article></div></section>
+<tr><th scope="row">Serial</th><td>1.98 s</td><td>1.23 s</td></tr>
+<tr><th scope="row">Triggered async.</th><td>1.36 s</td><td>0.89 s</td></tr>
+<tr class="ours"><th scope="row">Advance (full)</th><td>0.92 s</td><td>0.37 s</td></tr>
+</tbody></table></details><p class="note">Latency measures mean time from event onset to complete delivery. Wait measures median time after the delivery decision.</p></article></div></section>
 <section class="citation wrap" id="citation"><div class="cite-head"><h2><span class="emoji" aria-hidden="true">📚</span> Citation</h2><button id="copy" type="button">Copy BibTeX</button></div><pre><code id="bib">@misc{yang2026streamjit,
   title  = {{StreamJIT}: Duplex inference for Timely Proactive Video Interaction},
   author = {Yang, Xuyi and Wang, Xiaohan and Zhang, Wenhao and Wang, Chenlong

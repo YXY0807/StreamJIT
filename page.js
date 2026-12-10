@@ -111,8 +111,7 @@ renderCatch();
 
 const metrics = {
   latency: { column: 1, max: 2, label: 'Mean delivery latency · lower is better' },
-  wait: { column: 2, max: 2, label: 'Median post-decision wait · lower is better' },
-  rfr: { column: 3, max: 100, label: 'Real-time request fulfillment · higher is better' }
+  wait: { column: 2, max: 2, label: 'Median post-decision wait · lower is better' }
 };
 const metricButtons = Array.from(document.querySelectorAll('[data-metric]'));
 const chart = document.getElementById('metric-chart');

@@ -93,30 +93,6 @@ stage.addEventListener('pointermove', event => {
   stopPlayback();
 });
 
-const diagram = document.querySelector('.diagram-zoom');
-const diagramImage = diagram.querySelector('img');
-const lens = diagram.querySelector('.diagram-lens');
-lens.style.backgroundImage = 'url("' + diagramImage.src + '")';
-diagram.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'mouse' || !lens.offsetWidth) return;
-  const image = diagramImage.getBoundingClientRect();
-  const x = event.clientX - image.left;
-  const y = event.clientY - image.top;
-  if (x < 0 || y < 0 || x > image.width || y > image.height) {
-    diagram.classList.remove('is-inspecting');
-    return;
-  }
-  const radius = lens.offsetWidth / 2;
-  const zoom = 2.5;
-  const left = Math.min(diagram.clientWidth - 2 * radius, Math.max(0, diagramImage.offsetLeft + x - radius));
-  const top = Math.min(diagram.clientHeight - 2 * radius, Math.max(0, diagramImage.offsetTop + y - radius));
-  lens.style.transform = 'translate(' + left + 'px,' + top + 'px)';
-  lens.style.backgroundSize = image.width * zoom + 'px ' + image.height * zoom + 'px';
-  lens.style.backgroundPosition = (radius - x * zoom) + 'px ' + (radius - y * zoom) + 'px';
-  diagram.classList.add('is-inspecting');
-});
-diagram.addEventListener('pointerleave', () => diagram.classList.remove('is-inspecting'));
-
 const copy = document.getElementById('copy');
 let resetCopy;
 copy.addEventListener('click', async () => {
@@ -136,10 +112,48 @@ copy.addEventListener('click', async () => {
   resetCopy = setTimeout(() => { copy.textContent = 'Copy BibTeX'; }, 2500);
 });
 
+const breakdowns = {
+  events: { unit: 'requests', parts: [['No event', 173], ['One event', 369], ['Two or more', 232]] },
+  delivery: { unit: 'requests', parts: [['First occurrence', 499], ['Every occurrence', 275]] },
+  scenes: { unit: 'videos across 11 scene categories', parts: [['Sports', 252], ['Home & craft', 130], ['Leisure & media', 125]] }
+};
+const breakdownSelect = document.getElementById('composition-select');
+function renderComposition() {
+  const { unit, parts } = breakdowns[breakdownSelect.value];
+  const total = parts.reduce((sum, [, count]) => sum + count, 0);
+  const caption = document.createElement('small');
+  caption.textContent = total + ' ' + unit + ' · train and test combined';
+  const bar = document.createElement('div');
+  bar.className = 'composition-bar';
+  bar.setAttribute('aria-hidden', 'true');
+  const list = document.createElement('ul');
+  for (const [name, count] of parts) {
+    const segment = document.createElement('i');
+    segment.style.flexGrow = count;
+    bar.append(segment);
+    const row = document.createElement('li');
+    const label = document.createElement('span');
+    label.textContent = name;
+    const value = document.createElement('strong');
+    value.textContent = count + ' · ' + (count * 100 / total).toFixed(1) + '%';
+    row.append(label, value);
+    list.append(row);
+  }
+  document.getElementById('composition-chart').replaceChildren(caption, bar, list);
+}
+breakdownSelect.addEventListener('change', renderComposition);
+renderComposition();
+
 const catchTimes = [27, 29, 54, 55, 63, 66];
 const catchSeek = document.getElementById('catch-seek');
 const modeButtons = Array.from(document.querySelectorAll('[data-mode]'));
 let requestMode = 'each';
+
+const timeButtons = Array.from(document.querySelectorAll('[data-time]'));
+timeButtons.forEach(button => button.addEventListener('click', () => {
+  catchSeek.value = catchTimes.indexOf(Number(button.dataset.time));
+  renderCatch();
+}));
 
 function renderCatch() {
   const index = Number(catchSeek.value);
@@ -161,7 +175,15 @@ function renderCatch() {
   document.getElementById('catch-count').textContent = count + (count === 1 ? ' alert' : ' alerts');
   document.getElementById('catch-feedback').textContent = feedback;
   document.querySelector('.lab-response').classList.toggle('deliver', deliver);
-  modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === requestMode)));
+  timeButtons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.time) === time)));
+  modeButtons.forEach(button => {
+    const selected = button.dataset.mode === requestMode;
+    button.setAttribute('aria-pressed', String(selected));
+    const cells = button.closest('tr').cells;
+    timeButtons.forEach((timeButton, i) => {
+      cells[i + 1].classList.toggle('current-event', selected && Number(timeButton.dataset.time) === time);
+    });
+  });
 }
 modeButtons.forEach(button => button.addEventListener('click', () => {
   requestMode = button.dataset.mode;

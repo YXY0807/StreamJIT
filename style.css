@@ -86,13 +86,11 @@ h2 { font: normal clamp(33px,4.4vw,62px)/1.03 var(--serif); letter-spacing: -.05
 .section-head > p:last-child, .bench p:not(.kicker) { font-size: 17px; color: var(--muted); margin: 0; }
 figure { margin: 24px 0 0; }
 figure img { display: block; width: 100%; height: auto; }
-.diagram-zoom { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: clamp(8px,2vw,27px); }
-.diagram-lens, .scrub-hint { display: none; }
+.architecture-link { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: clamp(8px,2vw,27px); }
+.scrub-hint { display: none; }
 @media (any-hover: hover) and (any-pointer: fine) {
   .stage { cursor: ew-resize; }
   .scrub-hint { display: block; position: absolute; left: 9px; bottom: 9px; padding: 4px 8px; border-radius: 3px; font: 11px/1.45 var(--mono); color: white; background: #191a2bd9; pointer-events: none; }
-  .diagram-lens { display: block; visibility: hidden; position: absolute; top: 0; left: 0; width: 142px; height: 142px; border-radius: 50%; pointer-events: none; background: white no-repeat; box-shadow: 0 0 0 2px #4f598a, 0 0 0 5px #ffffffcf, 0 8px 24px #1e203344; }
-  .diagram-zoom.is-inspecting .diagram-lens { visibility: visible; }
 }
 figcaption, .note { color: var(--muted); font-size: 13px; }
 figcaption { margin: 9px 2px 0; }
@@ -208,3 +206,30 @@ figure [data-enlarge] { display: block; cursor: zoom-in; }
   .repo { padding-left: 7px; font-size: 12px; }
   .hero h1 { font-size: 64px; }
 }
+.composition { border-top: 1px solid #c7c5d7; margin-top: 23px; padding-top: 18px; }
+.composition-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.composition-head h3 { font-size: 23px; }
+.composition-head select { font: inherit; font-size: 13px; color: var(--ink); border: 1px solid #c6c4d5; border-radius: 6px; padding: 5px; background: #fafafe; }
+#composition-chart small { display: block; margin-block: 9px; color: var(--muted); font-size: 12px; }
+.composition-bar { display: flex; gap: 2px; height: 18px; border-radius: 4px; overflow: hidden; }
+.composition-bar i, #composition-chart li::before { background: var(--indigo); }
+.composition-bar i:nth-child(2), #composition-chart li:nth-child(2)::before { background: #ab765f; }
+.composition-bar i:nth-child(3), #composition-chart li:nth-child(3)::before { background: #9c9dbb; }
+#composition-chart ul { margin: 7px 0 0; padding: 0; }
+#composition-chart li { display: flex; align-items: center; gap: 8px; padding-block: 3px; font-size: 13px; }
+#composition-chart li::before { content: ''; width: 9px; height: 9px; border-radius: 2px; }
+#composition-chart li strong { margin-left: auto; font: 12px var(--mono); }
+.alert-matrix { margin-top: 14px; table-layout: fixed; }
+.alert-matrix caption { text-align: left; font-size: 13px; font-weight: 650; margin-bottom: 5px; }
+.alert-matrix :is(th,td) { padding: 2px; text-align: center; border-bottom: 1px solid #ebebf1; }
+.alert-matrix th:first-child { width: 38%; text-align: left; }
+.alert-matrix button { background: transparent; font: inherit; color: var(--indigo); border: 0; border-radius: 4px; padding: 5px 6px; }
+.alert-matrix button:hover { text-decoration: underline; }
+.alert-matrix th button[aria-pressed=true] { color: white; background: var(--indigo); }
+.alert-matrix th, .alert-matrix td { font-size: 12px; }
+.alert-matrix td { color: #5d5465; font-family: var(--mono); }
+.alert-matrix .current-event { color: var(--ink); background: #f7cfb8; font-weight: 700; }
+@media(max-width: 420px) { .stats { gap: 17px; } }
+.alert-matrix caption small { float: right; font-weight: 400; color: var(--muted); }
+.alert-dot { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 1px 4px; border-radius: 4px; background: #fae7db; color: #643a2a; }
+.alert-dot::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #9b5434; }

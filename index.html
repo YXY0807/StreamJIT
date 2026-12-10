@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/streamjit-mark.png">
 <title>StreamJIT · Timely Proactive Video Interaction</title>
 <meta name="description" content="StreamJIT prepares answers while watching a video and learns when to deliver them. Explore the paper, the JIT-Respond benchmark, and the results.">
-<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=affiliations"><script src="page.js?v=autoplay" defer></script>
+<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=benchmark3"><script src="page.js?v=benchmark3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,18 +56,28 @@
   </section>
 </section></div>
 <section class="section wrap" id="method"><div class="section-head"><p class="kicker">Method</p><h2>Prepare the answer while watching.</h2><p>StreamJIT shares visual features between two parallel streams. One tracks the event as it unfolds. The other prepares a candidate answer before the system decides whether to speak.</p></div>
-<figure><a class="diagram-zoom" href="assets/architecture.webp" data-enlarge aria-label="Enlarge architecture diagram"><img loading="lazy" src="assets/architecture.webp" width="1700" height="852" alt="StreamJIT architecture showing parallel perception and reasoning, the delivery controller, temporal notification module, and sequence training."><span class="diagram-lens" aria-hidden="true"></span></a><figcaption>Figure 2 · A temporal notification head and a delivery controller determine when a prepared answer reaches the user.</figcaption></figure></section>
-<section class="band" id="benchmark"><div class="wrap bench"><div><p class="kicker">Benchmark</p><h2>JIT-Respond</h2><p>The same video can call for different behavior. A request can ask for the first occurrence, every occurrence, or silence if the target never appears.</p><dl class="stats"><div><dt>507</dt><dd>videos</dd></div><div><dt>774</dt><dd>requests</dd></div><div><dt>11</dt><dd>scene categories</dd></div></dl></div><div class="request-lab">
+<figure><a class="architecture-link" href="assets/architecture.webp" data-enlarge aria-label="Enlarge architecture diagram"><img loading="lazy" src="assets/architecture.webp" width="1700" height="852" alt="StreamJIT architecture showing parallel perception and reasoning, the delivery controller, temporal notification module, and sequence training."></a><figcaption>Figure 2 · A temporal notification head and a delivery controller determine when a prepared answer reaches the user.</figcaption></figure></section>
+<section class="band" id="benchmark"><div class="wrap bench"><div><p class="kicker">Benchmark</p><h2>JIT-Respond</h2><p>The same video can call for different behavior. A request can ask for the first occurrence, every occurrence, or silence if the target never appears.</p><dl class="stats"><div><dt>507</dt><dd>videos</dd></div><div><dt>774</dt><dd>requests</dd></div><div><dt>1,187</dt><dd>confirmed events</dd></div></dl>
+<div class="composition">
+  <div class="composition-head"><h3>Dataset composition</h3>
+  <select id="composition-select" aria-label="Dataset breakdown"><option value="events">Event count</option><option value="delivery">Delivery mode</option><option value="scenes">Scene group</option></select></div>
+  <div id="composition-chart" aria-live="polite"></div>
+  <noscript>Of 774 requests, 173 have no target event, 369 have one, and 232 have two or more.</noscript>
+</div></div><div class="request-lab">
   <div class="lab-head"><span>Figure 3 · Expected alerts</span><a href="assets/request-modes.webp" data-enlarge data-description="Figure 3 · Expected alerts for first-event, repeated-event, and no-event requests.">Full figure ↗</a></div>
-  <div class="switches" role="group" aria-label="Request type">
-    <button type="button" data-mode="once" aria-pressed="false">First catch</button>
-    <button type="button" data-mode="each" aria-pressed="true">Every catch</button>
-    <button type="button" data-mode="none" aria-pressed="false">No event</button>
-  </div>
   <div class="dog-shot"><img id="catch-shot" src="assets/catch-2.webp" alt="The first frisbee catch in the paper’s example" width="720" height="440"><span id="catch-time">29 s</span></div>
-  <label for="catch-seek" class="scrub-label">Scrub the example <span aria-hidden="true">↔</span></label>
+  <label for="catch-seek" class="scrub-label">Explore six sampled frames <span aria-hidden="true">↔</span></label>
   <input id="catch-seek" type="range" min="0" max="5" value="1" step="1" aria-valuetext="29 seconds, first catch">
   <div class="ticks" aria-hidden="true"><span>27 s</span><span>29 s</span><span>54 s</span><span>55 s</span><span>63 s</span><span>66 s</span></div>
+  <table class="alert-matrix">
+    <caption>Expected alerts at each catch <small>— Silence</small></caption>
+    <thead><tr><th scope="col">Request</th><th scope="col"><button type="button" data-time="29">29 s</button></th><th scope="col"><button type="button" data-time="55">55 s</button></th><th scope="col"><button type="button" data-time="66">66 s</button></th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><button type="button" data-mode="once" aria-pressed="false">First catch</button></th><td><span class="alert-dot">Alert</span></td><td>—</td><td>—</td></tr>
+      <tr><th scope="row"><button type="button" data-mode="each" aria-pressed="true">Every catch</button></th><td><span class="alert-dot">Alert</span></td><td><span class="alert-dot">Alert</span></td><td><span class="alert-dot">Alert</span></td></tr>
+      <tr><th scope="row"><button type="button" data-mode="none" aria-pressed="false">Absent target</button></th><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
   <p class="lab-response" aria-live="polite"><strong id="catch-count">1 alert</strong><span id="catch-feedback">Notify on catch 1.</span></p>
 </div></div></section>
 <section class="section wrap" id="results"><div class="section-head"><p class="kicker"><span class="emoji" aria-hidden="true">📊</span> Results</p><h2>Did the complete request succeed?</h2><p>Request fulfillment rate (RFR) counts a request as successful only when every required event receives a notification within two seconds of onset and there are no extra alerts. A no-event request succeeds only if the system stays silent.</p></div>

@@ -2,7 +2,7 @@
 
 **Duplex inference for Timely Proactive Video Interaction**
 
-[🌐 Project page](https://yxy0807.github.io/StreamJIT/) · [📄 arXiv:2612.15490](https://arxiv.org/abs/2612.15490) · [PDF](assets/StreamJIT.pdf) · [📚 Citation](https://yxy0807.github.io/StreamJIT/#citation)
+[🌐 Project page](https://yxy0807.github.io/StreamJIT/) · [📄 Paper](https://arxiv.org/abs/2612.15490) · [📚 Citation](https://yxy0807.github.io/StreamJIT/#citation)
 
 Xuyi Yang\*, Xiaohan Wang\*, Wenhao Zhang, Chenlong Wang, Ziyu Xu, Hohin Kwan, Zheng Ji, Songlin Yang, and Anyi Rao. \*Equal contribution.
 
@@ -18,7 +18,7 @@ On the JIT-Respond main evaluation (77 requests), StreamJIT fulfills 38.96% of r
 
 | Resource | Availability |
 | --- | --- |
-| Paper | [arXiv](https://arxiv.org/abs/2612.15490) · [PDF](assets/StreamJIT.pdf) |
+| Paper | [Read paper](https://arxiv.org/abs/2612.15490) |
 | Project page | [Live site](https://yxy0807.github.io/StreamJIT/) |
 | 💻 Model and evaluation code | Coming soon |
 | 🗂️ JIT-Respond dataset | Coming soon |

@@ -273,11 +273,11 @@ figure [data-enlarge] { display: block; cursor: zoom-in; }
 .alert-dot::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #9b5434; }
 
 .assistant-rail { display: flex; align-items: flex-end; gap: 8px; margin: -5px 0 5px; }
-.patrol-track { position: relative; flex: 1; height: 34px; border-bottom: 1px solid #6a74976b; }
-.patrol-walker { --bot-size: 36px; position: absolute; width: var(--bot-size); height: 34px; left: 0; bottom: 0; color: #8b9bbd; }
+.patrol-track { position: relative; flex: 1; height: 74px; border-bottom: 1px solid #6a74976b; }
+.patrol-walker { --bot-size: 128px; position: absolute; width: var(--bot-size); height: 70px; left: 0; bottom: 0; color: #8b9bbd; }
 .patrol-walker svg { display: block; overflow: visible; }
-.bot-light { fill: currentColor; }
-.is-alert .bot-light { fill: #ffc09c; filter: drop-shadow(0 0 2px #ffac7d); }
+.bot-light { fill: #aebbd9; }
+.is-alert .bot-light { fill: #ffe0a7; stroke: #ffb970; stroke-width: 1.5; filter: drop-shadow(0 0 3px #ffad67); }
 .bot-face { transform-origin: 17px 24px; }
 #motion-control { width: 28px; height: 26px; border-radius: 5px; border: 1px solid #66708d; background: #363b53; color: white; font: 12px var(--mono); }
 #motion-control:hover { background: #505770; }
@@ -285,9 +285,30 @@ figure [data-enlarge] { display: block; cursor: zoom-in; }
   0%, 10%, 89%, 100% { left: 0; }
   40%, 59% { left: calc(100% - var(--bot-size)); }
 }
-@keyframes turn-bot {
-  0%, 52%, 96%, 100% { transform: scaleX(1); }
-  56%, 92% { transform: scaleX(-1); }
+/* Keep the sign facing the reader as the assistant travels in either direction. */
+.sign-arm { transform-origin: 35px 56px; color: #55262e; }
+.sign-panel { fill: #ffc1af; }
+.sign-arm text { fill: currentColor; font: 800 13px var(--mono); letter-spacing: .035em; }
+.sign-alert, .is-alert .sign-hold { display: none; }
+.is-alert .sign-alert { display: inline; }
+.is-alert .sign-arm { color: #193e34; }
+.is-alert .sign-panel { fill: #b8efd1; }
+@keyframes raise-check {
+  0% { transform: rotate(18deg) translateY(3px); }
+  48% { transform: rotate(-9deg) translateY(-2px); }
+  73% { transform: rotate(3deg); }
+  100% { transform: none; }
+}
+@keyframes signal-hold {
+  0% { transform: rotate(-6deg); }
+  32% { transform: rotate(10deg); }
+  66% { transform: rotate(-4deg); }
+  100% { transform: none; }
+}
+@keyframes alert-hop {
+  0%, 75%, 100% { transform: none; }
+  20% { transform: translateY(1px); }
+  42% { transform: translateY(-5px); }
 }
 @keyframes watch-frame {
   0%, 12%, 39%, 56%, 88%, 100% { transform: none; }
@@ -305,10 +326,14 @@ figure [data-enlarge] { display: block; cursor: zoom-in; }
   .type-word { animation: word-landing 5s var(--drop-delay) infinite both; }
   .type-stack i { animation: letter-impact 5s var(--drop-delay) infinite both; }
   .patrol-walker { animation: patrol 12s ease-in-out infinite; }
-  .patrol-walker svg { animation: turn-bot 12s linear infinite; }
+  .sign-arm { animation: signal-hold .52s ease-out both; }
+  .is-alert .sign-arm { animation: raise-check .62s ease-out both; }
+  .is-alert .bot-reaction { animation: alert-hop .62s ease-out both; }
   .bot-face { animation: watch-frame 12s ease-in-out infinite; }
   .bot-eyes { animation: peek-down 12s ease-in-out infinite; }
   .bot-foot { animation: walk-step 12s linear infinite; }
   .foot-right { animation-delay: -.36s; }
-  .motion-paused :is(.type-word,.type-stack i,.patrol-walker,.patrol-walker svg,.bot-face,.bot-eyes,.bot-foot) { animation-play-state: paused; }
+  .motion-paused :is(.type-word,.type-stack i,.patrol-walker,.sign-arm,.bot-reaction,.bot-face,.bot-eyes,.bot-foot) { animation-play-state: paused; }
 }
+
+.motion-paused .patrol-walker :is(.sign-arm,.bot-reaction) { animation: none; }

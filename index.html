@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/streamjit-mark.png">
 <title>StreamJIT · Timely Proactive Video Interaction</title>
 <meta name="description" content="StreamJIT prepares answers while watching a video and learns when to deliver them. Explore the paper, the JIT-Respond benchmark, and the results.">
-<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=masthead2"><script src="page.js?v=masthead2" defer></script>
+<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=masthead2"><script src="page.js?v=wait" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -71,8 +71,8 @@
 <section class="section wrap" id="results"><div class="section-head"><p class="kicker"><span class="emoji" aria-hidden="true">📊</span> Results</p><h2>Did the complete request succeed?</h2><p>Request fulfillment rate (RFR) counts a request as successful only when every required event receives a notification within two seconds of onset and there are no extra alerts. A no-event request succeeds only if the system stays silent.</p></div>
 <div class="tables"><article><h3>Request fulfillment</h3><p>Main evaluation · 77 requests from 53 videos</p><table><caption class="sr">Selected results from Table 2 and the always-silent comparison in Section 5.2</caption><thead><tr><th scope="col">Method</th><th scope="col">RFR ↑</th></tr></thead><tbody><tr><th scope="row">Qwen3-VL-4B-Instruct</th><td>15.58%</td></tr><tr><th scope="row">MMDuet2-3B</th><td>20.78%</td></tr><tr><th scope="row">Always silent</th><td>27.27%</td></tr><tr class="ours"><th scope="row">StreamJIT</th><td>38.96%</td></tr></tbody></table><p class="note">StreamJIT fulfills 30 of 77 requests. The 21 no-event requests account for every success of the always-silent policy.</p></article>
 <article><h3>Time to deliver</h3><p>Execution modes · one NVIDIA H100 · Table 4</p><div class="switches metric-switch" role="group" aria-label="Execution metric">
-  <button type="button" data-metric="latency" aria-pressed="true">Latency</button>
-  <button type="button" data-metric="wait" aria-pressed="false">Wait</button>
+  <button type="button" data-metric="wait" aria-pressed="true">Post-decision wait</button>
+  <button type="button" data-metric="latency" aria-pressed="false">Latency</button>
   <button type="button" data-metric="rfr" aria-pressed="false">RT-RFR</button>
 </div>
 <div id="metric-chart" aria-live="polite"></div>

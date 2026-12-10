@@ -141,7 +141,7 @@ function showMetric(key) {
   metricButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.metric === key)));
 }
 metricButtons.forEach(button => button.addEventListener('click', () => showMetric(button.dataset.metric)));
-showMetric('latency');
+showMetric(document.querySelector('[data-metric][aria-pressed=true]').dataset.metric);
 
 const figureView = document.getElementById('figure-view');
 document.querySelectorAll('[data-enlarge]').forEach(link => link.addEventListener('click', event => {

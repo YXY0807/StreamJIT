@@ -2,39 +2,93 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/streamjit-mark.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="assets/streamjit-mark.png">
 <title>StreamJIT · Timely Proactive Video Interaction</title>
 <meta name="description" content="StreamJIT prepares answers while watching a video and learns when to deliver them. Explore the paper, the JIT-Respond benchmark, and the results.">
-<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=paper-palette"><script src="page.js" defer></script>
+<meta name="theme-color" content="#fbfbfd"><link rel="stylesheet" href="style.css?v=filmstrip"><script src="page.js?v=filmstrip" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap"><a class="brand" href="#main"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>StreamJIT</a><div class="navlinks"><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Cite</a></div><a class="repo" href="https://github.com/YXY0807/StreamJIT">GitHub ↗</a></nav></header>
+<header><div class="school-strip"><div class="wrap"><ul class="institutions" aria-label="Author affiliations">
+  <li><a href="https://hkust.edu.hk/" title="HKUST MMLab" aria-label="1. HKUST MMLab"><img width="26" height="26" src="assets/hkust-mark.png" alt=""><span><sup>1</sup> <span class="school-name">HKUST MMLab</span><span class="school-short">HKUST</span></span></a></li>
+  <li><a href="https://www.whu.edu.cn/" title="Wuhan University" aria-label="2. Wuhan University"><img width="26" height="26" src="assets/whu-mark.png" alt=""><span><sup>2</sup> <span class="school-name">Wuhan University</span><span class="school-short">WHU</span></span></a></li>
+  <li><a href="https://english.pku.edu.cn/" title="Peking University" aria-label="3. Peking University"><img width="26" height="26" src="assets/pku-mark.png" alt=""><span><sup>3</sup> <span class="school-name">Peking University</span><span class="school-short">PKU</span></span></a></li>
+  <li><a href="https://www.jhu.edu/" title="Johns Hopkins University" aria-label="4. Johns Hopkins University"><img width="26" height="26" src="assets/jhu-mark.png" alt=""><span><sup>4</sup> <span class="school-name">Johns Hopkins University</span><span class="school-short">JHU</span></span></a></li>
+  <li><a href="https://www.cmu.edu/" title="Carnegie Mellon University" aria-label="5. Carnegie Mellon University"><img width="26" height="26" src="assets/cmu-mark.png" alt=""><span><sup>5</sup> <span class="school-name">Carnegie Mellon University</span><span class="school-short">CMU</span></span></a></li>
+</ul></div></div><nav class="wrap"><a class="brand" href="#main"><img class="brand-mark" src="assets/streamjit-mark.svg" width="28" height="28" alt="">StreamJIT</a><div class="navlinks"><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Cite</a></div><a class="repo" href="https://github.com/YXY0807/StreamJIT">GitHub ↗</a></nav></header>
 <main id="main">
+<div class="masthead">
 <section class="hero wrap" aria-labelledby="title">
-<h1 id="title">Stream<span>JIT</span></h1>
-<p class="subtitle">Duplex inference for Timely Proactive Video Interaction</p>
-<p class="authors"><span>Xuyi Yang<sup>1,*</sup></span> <span>Xiaohan Wang<sup>2,*</sup></span> <span>Wenhao Zhang<sup>3</sup></span> <span>Chenlong Wang<sup>4</sup></span> <span>Ziyu Xu<sup>5</sup></span> <span>Hohin Kwan<sup>1</sup></span> <span>Zheng Ji<sup>2</sup></span> <span>Songlin Yang<sup>1</sup></span> <span>Anyi Rao<sup>1,†</sup></span></p>
-<p class="aff"><span><sup>1</sup> HKUST MMLab</span><span><sup>2</sup> Wuhan University</span><span><sup>3</sup> Peking University</span><span><sup>4</sup> Johns Hopkins University</span><span><sup>5</sup> Carnegie Mellon University</span></p>
+  <div class="intro">
+    <h1 id="title">Stream<span>JIT</span></h1>
+    <p class="subtitle">Duplex inference for Timely Proactive Video Interaction</p>
+    <div class="resources"><a class="paper" href="https://arxiv.org/abs/2612.15490"><span class="emoji" aria-hidden="true">📄</span> Paper <span aria-hidden="true">↗</span></a><span class="pending"><span class="emoji" aria-hidden="true">💻</span> Code <small>Coming soon</small></span><span class="pending"><span class="emoji" aria-hidden="true">🗂️</span> Dataset <small>Coming soon</small></span></div>
+  </div>
+  <div class="byline"><p class="authors"><span>Xuyi Yang<sup>1,*</sup></span> <span>Xiaohan Wang<sup>2,*</sup></span> <span>Wenhao Zhang<sup>3</sup></span> <span>Chenlong Wang<sup>4</sup></span> <span>Ziyu Xu<sup>5</sup></span> <span>Hohin Kwan<sup>1</sup></span> <span>Zheng Ji<sup>2</sup></span> <span>Songlin Yang<sup>1</sup></span> <span>Anyi Rao<sup>1,†</sup></span></p>
+
 <p class="credits">* Equal contribution &nbsp; · &nbsp; † Corresponding author</p>
-<div class="resources"><a class="paper" href="https://arxiv.org/abs/2612.15490"><span class="emoji" aria-hidden="true">📄</span> Paper <span aria-hidden="true">↗</span></a><span class="pending"><span class="emoji" aria-hidden="true">💻</span> Code <small>Coming soon</small></span><span class="pending"><span class="emoji" aria-hidden="true">🗂️</span> Dataset <small>Coming soon</small></span></div>
-</section>
-<section class="demo wrap" aria-labelledby="prompt">
-<div class="screen"><div class="screen-head"><div><p class="screen-label"><span class="emoji" aria-hidden="true">🔔</span> Monitoring request</p><h2 id="prompt">“Alert me once each time a piece of sandwich is dipped into the egg.”</h2></div><span class="source">Figure 1</span></div>
-<div class="frames" aria-label="Select a moment in the paper’s example">
-<button type="button" aria-pressed="false" data-frame="0"><img src="assets/dip-1.webp" alt="Sandwich on the cutting board"><span>Waiting</span></button>
-<button type="button" class="event" aria-pressed="true" data-frame="1"><img src="assets/dip-2.webp" alt="A hand dips a piece into the egg"><span>First dip</span></button>
-<button type="button" aria-pressed="false" data-frame="2"><img src="assets/dip-3.webp" alt="The piece remains in the egg"><span>Still soaking</span></button>
-<button type="button" aria-pressed="false" data-frame="3"><img src="assets/dip-4.webp" alt="The hand lifts the piece from the bowl"><span>Taken out</span></button>
-<button type="button" class="event" aria-pressed="false" data-frame="4"><img src="assets/dip-5.webp" alt="A piece is dipped into the egg again"><span>Second dip</span></button></div>
-<div class="readout" aria-live="polite"><strong id="decision">Alert 1</strong><span id="explanation">“Dipped in egg.” The first dip fulfills the notification condition.</span></div></div>
-<div class="caption"><span>Select a frame to inspect the notification decision.</span><a href="assets/notification-example.webp">Full paper figure ↗</a></div>
-</section>
+</div>
+  <section class="demo" aria-labelledby="prompt">
+    <div class="screen">
+      <div class="screen-head"><p class="screen-label"><span class="lamp"></span> Monitoring request</p><a href="assets/notification-example.webp" data-enlarge data-description="Figure 1 · StreamJIT, serial, and asynchronous execution on the egg-dipping request.">Fig. 1 ↗</a></div>
+      <h2 id="prompt">“Alert me once each time a piece of sandwich is dipped into the egg.”</h2>
+      <div class="stage">
+        <img id="active-shot" src="assets/dip-2.webp" width="816" height="558" alt="A hand dips a piece of sandwich into egg">
+        <span class="shot-number" id="shot-number">02 / 05</span>
+        <span class="decision" id="decision">Alert 1</span>
+      </div>
+      <div class="frames" role="group" aria-label="Select a frame from Figure 1">
+        <button type="button" aria-pressed="false" data-frame="0"><img src="assets/dip-1.webp" alt="Sandwich on the cutting board"><span>Waiting</span></button>
+        <button type="button" aria-pressed="true" data-frame="1"><img src="assets/dip-2.webp" alt="A hand dips a piece of sandwich into egg"><span>First dip</span></button>
+        <button type="button" aria-pressed="false" data-frame="2"><img src="assets/dip-3.webp" alt="The piece remains in the egg"><span>Still soaking</span></button>
+        <button type="button" aria-pressed="false" data-frame="3"><img src="assets/dip-4.webp" alt="The hand lifts the piece out"><span>Taken out</span></button>
+        <button type="button" aria-pressed="false" data-frame="4"><img src="assets/dip-5.webp" alt="A piece is dipped into the egg again"><span>Second dip</span></button>
+      </div>
+      <div class="transport">
+        <button type="button" id="play" hidden><span class="play-icon" aria-hidden="true">▶</span><span id="play-label">Play sequence</span></button>
+        <p id="explanation" aria-live="polite">The first dip triggers a notification.</p>
+      </div>
+    </div>
+  </section>
+</section></div>
+<nav class="highlights wrap" aria-label="Selected paper results">
+  <a href="#results"><strong>38.96<span>%</span></strong><span>Request fulfillment <small>JIT-Respond · 77 requests</small></span></a>
+  <a href="#results"><strong>0.92<span> s</span></strong><span>Mean delivery latency <small>Advance mode · single H100</small></span></a>
+  <a href="#benchmark"><strong>774</strong><span>Monitoring requests <small>JIT-Respond · 507 videos</small></span></a>
+</nav>
 <section class="section wrap" id="method"><div class="section-head"><p class="kicker">Method</p><h2>Prepare the answer while watching.</h2><p>StreamJIT shares visual features between two parallel streams. One tracks the event as it unfolds. The other prepares a candidate answer before the system decides whether to speak.</p></div>
-<figure><a href="assets/architecture.webp"><img loading="lazy" src="assets/architecture.webp" width="1700" height="852" alt="StreamJIT architecture showing parallel perception and reasoning, the delivery controller, temporal notification module, and sequence training."></a><figcaption>Figure 2 · A temporal notification head and a delivery controller determine when a prepared answer reaches the user.</figcaption></figure></section>
-<section class="band" id="benchmark"><div class="wrap bench"><div><p class="kicker">Benchmark</p><h2>JIT-Respond</h2><p>The same video can call for different behavior. A request can ask for the first occurrence, every occurrence, or silence if the target never appears.</p><dl class="stats"><div><dt>507</dt><dd>videos</dd></div><div><dt>774</dt><dd>requests</dd></div><div><dt>11</dt><dd>scene categories</dd></div></dl></div><figure><a href="assets/request-modes.webp"><img loading="lazy" src="assets/request-modes.webp" width="1590" height="566" alt="One dog-frisbee video paired with three monitoring requests and their expected alerts."></a><figcaption>Figure 3a · One alert for the first catch, one per catch, or silence when the requested event never occurs.</figcaption></figure></div></section>
+<figure><a href="assets/architecture.webp" data-enlarge title="Enlarge architecture diagram"><img loading="lazy" src="assets/architecture.webp" width="1700" height="852" alt="StreamJIT architecture showing parallel perception and reasoning, the delivery controller, temporal notification module, and sequence training."></a><figcaption>Figure 2 · A temporal notification head and a delivery controller determine when a prepared answer reaches the user.</figcaption></figure></section>
+<section class="band" id="benchmark"><div class="wrap bench"><div><p class="kicker">Benchmark</p><h2>JIT-Respond</h2><p>The same video can call for different behavior. A request can ask for the first occurrence, every occurrence, or silence if the target never appears.</p><dl class="stats"><div><dt>507</dt><dd>videos</dd></div><div><dt>774</dt><dd>requests</dd></div><div><dt>11</dt><dd>scene categories</dd></div></dl></div><div class="request-lab">
+  <div class="lab-head"><span>Figure 3 · Expected alerts</span><a href="assets/request-modes.webp" data-enlarge data-description="Figure 3 · Expected alerts for first-event, repeated-event, and no-event requests.">Full figure ↗</a></div>
+  <div class="switches" role="group" aria-label="Request type">
+    <button type="button" data-mode="once" aria-pressed="false">First catch</button>
+    <button type="button" data-mode="each" aria-pressed="true">Every catch</button>
+    <button type="button" data-mode="none" aria-pressed="false">No event</button>
+  </div>
+  <div class="dog-shot"><img id="catch-shot" src="assets/catch-2.webp" alt="The first frisbee catch in the paper’s example" width="720" height="440"><span id="catch-time">29 s</span></div>
+  <label for="catch-seek" class="scrub-label">Scrub the example <span aria-hidden="true">↔</span></label>
+  <input id="catch-seek" type="range" min="0" max="5" value="1" step="1" aria-valuetext="29 seconds, first catch">
+  <div class="ticks" aria-hidden="true"><span>27 s</span><span>29 s</span><span>54 s</span><span>55 s</span><span>63 s</span><span>66 s</span></div>
+  <p class="lab-response" aria-live="polite"><strong id="catch-count">1 alert</strong><span id="catch-feedback">Notify on catch 1.</span></p>
+</div></div></section>
 <section class="section wrap" id="results"><div class="section-head"><p class="kicker"><span class="emoji" aria-hidden="true">📊</span> Results</p><h2>Did the complete request succeed?</h2><p>Request fulfillment rate (RFR) counts a request as successful only when every required event receives a notification within two seconds of onset and there are no extra alerts. A no-event request succeeds only if the system stays silent.</p></div>
 <div class="tables"><article><h3>Request fulfillment</h3><p>Main evaluation · 77 requests from 53 videos</p><table><caption class="sr">Selected results from Table 2 and the always-silent comparison in Section 5.2</caption><thead><tr><th scope="col">Method</th><th scope="col">RFR ↑</th></tr></thead><tbody><tr><th scope="row">Qwen3-VL-4B-Instruct</th><td>15.58%</td></tr><tr><th scope="row">MMDuet2-3B</th><td>20.78%</td></tr><tr><th scope="row">Always silent</th><td>27.27%</td></tr><tr class="ours"><th scope="row">StreamJIT</th><td>38.96%</td></tr></tbody></table><p class="note">StreamJIT fulfills 30 of 77 requests. The 21 no-event requests account for every success of the always-silent policy.</p></article>
-<article><h3>Time to deliver</h3><p>Execution modes · one NVIDIA H100 · Table 4</p><table><caption class="sr">Mean onset-to-delivery latency and median post-decision wait in seconds</caption><thead><tr><th scope="col">Mode</th><th scope="col">Latency ↓</th><th scope="col">Wait ↓</th></tr></thead><tbody><tr><th scope="row">Serial</th><td>1.98 s</td><td>1.23 s</td></tr><tr><th scope="row">Triggered async.</th><td>1.36 s</td><td>0.89 s</td></tr><tr class="ours"><th scope="row">Advance (full)</th><td>0.92 s</td><td>0.37 s</td></tr></tbody></table><p class="note">Latency measures mean time from event onset to complete delivery. Wait measures median time from the delivery decision to the complete answer.</p></article></div></section>
+<article><h3>Time to deliver</h3><p>Execution modes · one NVIDIA H100 · Table 4</p><div class="switches metric-switch" role="group" aria-label="Execution metric">
+  <button type="button" data-metric="latency" aria-pressed="true">Latency</button>
+  <button type="button" data-metric="wait" aria-pressed="false">Wait</button>
+  <button type="button" data-metric="rfr" aria-pressed="false">RT-RFR</button>
+</div>
+<div id="metric-chart" aria-live="polite"></div>
+<details class="mode-table"><summary>View measured values</summary>
+<table><caption class="sr">Single-H100 execution modes from Table 4</caption>
+<thead><tr><th scope="col">Mode</th><th scope="col">Latency ↓</th><th scope="col">Wait ↓</th><th scope="col">RT-RFR ↑</th></tr></thead>
+<tbody>
+<tr><th scope="row">Serial</th><td>1.98 s</td><td>1.23 s</td><td>38.96%</td></tr>
+<tr><th scope="row">Triggered async.</th><td>1.36 s</td><td>0.89 s</td><td>36.36%</td></tr>
+<tr class="ours"><th scope="row">Advance (full)</th><td>0.92 s</td><td>0.37 s</td><td>38.96%</td></tr>
+</tbody></table></details><p class="note">Latency measures mean time from event onset to complete delivery. Wait measures median time after the delivery decision. RT-RFR scores requests using actual delivery times.</p></article></div></section>
 <section class="citation wrap" id="citation"><div class="cite-head"><h2><span class="emoji" aria-hidden="true">📚</span> Citation</h2><button id="copy" type="button">Copy BibTeX</button></div><pre><code id="bib">@misc{yang2026streamjit,
   title  = {{StreamJIT}: Duplex inference for Timely Proactive Video Interaction},
   author = {Yang, Xuyi and Wang, Xiaohan and Zhang, Wenhao and Wang, Chenlong
@@ -45,5 +99,6 @@
   primaryClass  = {cs.CV},
   url    = {https://arxiv.org/abs/2612.15490}
 }</code></pre></section>
+<dialog id="figure-view" aria-label="Enlarged paper figure"><form method="dialog"><button type="submit" aria-label="Close figure">Close ×</button></form><img id="figure-image" alt=""><p id="figure-caption"></p></dialog>
 </main><footer class="wrap"><span>StreamJIT</span><a href="#main">Back to top ↑</a></footer>
 </body></html>

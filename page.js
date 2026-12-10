@@ -1,19 +1,61 @@
-const frames = document.querySelectorAll('[data-frame]');
+const frames = Array.from(document.querySelectorAll('[data-frame]'));
 const moments = [
-  ['Monitoring', 'The sandwich is on the board. No dip has occurred.'],
-  ['Alert 1', '“Dipped in egg.” The first dip fulfills the notification condition.'],
-  ['Hold', 'The piece is still soaking. The same dip receives only one alert.'],
-  ['Hold', 'The piece has been lifted out. The system waits for another dip.'],
-  ['Alert 2', '“Dipped again.” A new dip calls for another alert.']
+  ['Monitoring', 'The system watches for the first dip.'],
+  ['Alert 1', 'The first dip triggers a notification.'],
+  ['Hold', 'Still soaking. No repeat notification.'],
+  ['Hold', 'Lifted out. The system waits for a new dip.'],
+  ['Alert 2', 'A new dip triggers a second notification.']
 ];
-for (const frame of frames) {
-  frame.addEventListener('click', () => {
-    for (const other of frames) other.setAttribute('aria-pressed', String(frame === other));
-    const [decision, explanation] = moments[Number(frame.dataset.frame)];
-    document.getElementById('decision').textContent = decision;
-    document.getElementById('explanation').textContent = explanation;
-  });
+const shot = document.getElementById('active-shot');
+const decisionLabel = document.getElementById('decision');
+const play = document.getElementById('play');
+const playLabel = document.getElementById('play-label');
+let current = 1;
+let timer = null;
+
+function selectFrame(index) {
+  current = index;
+  const image = frames[index].querySelector('img');
+  frames.forEach((frame, i) => frame.setAttribute('aria-pressed', String(i === index)));
+  shot.src = image.src;
+  shot.alt = image.alt;
+  decisionLabel.textContent = moments[index][0];
+  decisionLabel.classList.toggle('quiet', index !== 1 && index !== 4);
+  document.getElementById('shot-number').textContent = String(index + 1).padStart(2, '0') + ' / 05';
+  document.getElementById('explanation').textContent = moments[index][1];
 }
+
+function stopPlayback() {
+  clearInterval(timer);
+  timer = null;
+  playLabel.textContent = current === frames.length - 1 ? 'Replay sequence' : 'Play sequence';
+  play.querySelector('.play-icon').textContent = '▶';
+}
+
+frames.forEach((frame, index) => frame.addEventListener('click', () => {
+  selectFrame(index);
+  stopPlayback();
+}));
+
+play.hidden = false;
+play.addEventListener('click', () => {
+  if (timer !== null) {
+    stopPlayback();
+    return;
+  }
+  if (current === frames.length - 1 || !play.dataset.started) selectFrame(0);
+  play.dataset.started = 'true';
+  playLabel.textContent = 'Pause';
+  play.querySelector('.play-icon').textContent = 'Ⅱ';
+  timer = setInterval(() => {
+    selectFrame(current + 1);
+    if (current === frames.length - 1) stopPlayback();
+  }, 1850);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && timer !== null) stopPlayback();
+});
+
 const copy = document.getElementById('copy');
 let resetCopy;
 copy.addEventListener('click', async () => {
@@ -31,4 +73,88 @@ copy.addEventListener('click', async () => {
     copy.textContent = 'Selected for copying';
   }
   resetCopy = setTimeout(() => { copy.textContent = 'Copy BibTeX'; }, 2500);
+});
+
+const catchTimes = [27, 29, 54, 55, 63, 66];
+const catchSeek = document.getElementById('catch-seek');
+const modeButtons = Array.from(document.querySelectorAll('[data-mode]'));
+let requestMode = 'each';
+
+function renderCatch() {
+  const index = Number(catchSeek.value);
+  const time = catchTimes[index];
+  const catches = Math.floor((index + 1) / 2);
+  const isCatch = index % 2 === 1;
+  const count = requestMode === 'none' ? 0 : requestMode === 'once' ? Math.min(1, catches) : catches;
+  const deliver = isCatch && (requestMode === 'each' || (requestMode === 'once' && catches === 1));
+  let feedback = 'Waiting for the next catch.';
+  if (requestMode === 'none') feedback = 'The requested event is absent. Stay silent.';
+  else if (deliver) feedback = 'Notify on catch ' + catches + '.';
+  else if (requestMode === 'once' && catches > 0) feedback = 'First catch already reported. Stay silent.';
+  const frameDescription = isCatch ? 'frisbee catch ' + catches : 'before frisbee catch ' + (catches + 1);
+  const image = document.getElementById('catch-shot');
+  image.src = 'assets/catch-' + (index + 1) + '.webp';
+  image.alt = 'Dog in the field at ' + time + ' seconds, ' + frameDescription;
+  catchSeek.setAttribute('aria-valuetext', time + ' seconds, ' + frameDescription);
+  document.getElementById('catch-time').textContent = time + ' s';
+  document.getElementById('catch-count').textContent = count + (count === 1 ? ' alert' : ' alerts');
+  document.getElementById('catch-feedback').textContent = feedback;
+  document.querySelector('.lab-response').classList.toggle('deliver', deliver);
+  modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === requestMode)));
+}
+modeButtons.forEach(button => button.addEventListener('click', () => {
+  requestMode = button.dataset.mode;
+  renderCatch();
+}));
+catchSeek.addEventListener('input', renderCatch);
+renderCatch();
+
+const metrics = {
+  latency: { column: 1, max: 2, label: 'Mean delivery latency · lower is better' },
+  wait: { column: 2, max: 2, label: 'Median post-decision wait · lower is better' },
+  rfr: { column: 3, max: 100, label: 'Real-time request fulfillment · higher is better' }
+};
+const metricButtons = Array.from(document.querySelectorAll('[data-metric]'));
+const chart = document.getElementById('metric-chart');
+function showMetric(key) {
+  const metric = metrics[key];
+  const heading = document.createElement('p');
+  heading.className = 'chart-label';
+  heading.textContent = metric.label;
+  chart.replaceChildren(heading);
+  document.querySelectorAll('.mode-table tbody tr').forEach(row => {
+    const entry = document.createElement('div');
+    entry.className = 'chart-row' + (row.classList.contains('ours') ? ' full' : '');
+    const label = document.createElement('span');
+    label.textContent = row.cells[0].textContent;
+    const value = document.createElement('strong');
+    value.textContent = row.cells[metric.column].textContent;
+    const track = document.createElement('div');
+    track.className = 'track';
+    track.setAttribute('aria-hidden', 'true');
+    const bar = document.createElement('i');
+    bar.style.width = (parseFloat(value.textContent) / metric.max * 100) + '%';
+    track.append(bar);
+    entry.append(label, value, track);
+    chart.append(entry);
+  });
+  metricButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.metric === key)));
+}
+metricButtons.forEach(button => button.addEventListener('click', () => showMetric(button.dataset.metric)));
+showMetric('latency');
+
+const figureView = document.getElementById('figure-view');
+document.querySelectorAll('[data-enlarge]').forEach(link => link.addEventListener('click', event => {
+  if (!figureView.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const image = document.getElementById('figure-image');
+  image.src = link.href;
+  image.alt = link.querySelector('img')?.alt || link.dataset.description;
+  document.getElementById('figure-caption').textContent = link.closest('figure')?.querySelector('figcaption')?.textContent || link.dataset.description;
+  figureView.showModal();
+}));
+figureView.addEventListener('click', event => {
+  if (event.target !== figureView) return;
+  const bounds = figureView.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) figureView.close();
 });
